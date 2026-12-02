@@ -24,6 +24,10 @@ The sign-in is **Hermes Agent's own ChatGPT (Codex) device-code login**, started
 - **Hermes Agent app from Wizard Apps (fresh Wizard):** works. `wam install wizard-chatgpt` fills the dashboard login from that app (`uses: [hermes-agent]`).
 - **Alongside (your own Hermes on the host):** status reads `error` with a plain message. The host Hermes runs no persistent dashboard, and the rootless-Docker app can't reach host loopback. Sign in on the host with `hermes auth add openai-codex`; Wizard still shows your ChatGPT usage from that sign-in.
 
+## A Wizard that ran ChatGPT 0.3.0
+
+ChatGPT 0.3.0 (`humanitylabs-org/chatgpt-connection-old-fork`) kept its own ChatGPT sign-in in its data folder and served Hermes a private model gateway. Installing this app over it keeps both (chatgpt-connection#22): the engine reads that sign-in from `/data` (renewed only by this app, never copied to Hermes), shows it as the first row with its own sign-in page at `chatgpt-login/`, and answers the box-only gateway at `/v1/` (`/v1/models` with the account's Codex models, `/v1/responses`, compaction, quota, image generation and edits) for the local bearer Hermes already holds, so `HERMES_CODEX_BASE_URL` keeps working. Coming from another App Store (`wizard-chatgpt:core`), `wam install wizard-chatgpt` stops that copy and carries its data, settings and port over (wizard-app-manager#1267). On a Wizard that never ran 0.3.0 nothing of this runs.
+
 ## Files
 
 - `wizard.md`: what the app is and what it gives the agent (spec: wizard.md v0.2).
