@@ -13,7 +13,7 @@ services:
     mem_limit: 128m
     environment:
       WIZARD_APP: wizard-chatgpt
-      APP_VERSION: 0.2.21
+      APP_VERSION: 0.2.22
       FRONT_PORT: "8801"
       UPSTREAM_HOST: wizard-chatgpt-engine
       UPSTREAM_PORT: "8800"
@@ -250,16 +250,31 @@ services:
     x-runtipi:
       is_main: true
       internal_port: 8801
+  wizard-chatgpt-data-init:
+    # Runtipi creates ${APP_DATA_DIR}/data as root; the engine runs as 1000 and keeps the ChatGPT 0.3.0 app-held
+    # sign-in (connection.json, gateway-token.json) there at 0700 (chatgpt-connection#22).
+    image: python:3.12-alpine@sha256:1b668429b3511ab407d8e00648891631b0b1a4d7e15e3ca70f38ab5b91ad4ab4
+    user: "0:0"
+    restart: "no"
+    cap_drop: [ALL]
+    cap_add: [CHOWN, FOWNER]
+    command: ["sh", "-c", "chown 1000:1000 /data && chmod 700 /data"]
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
   wizard-chatgpt-engine:
-    # Built and published by wizard-app-store images/wizard-chatgpt from wizard-app-store #87.
-    image: ghcr.io/humanitylabs-org/wizard-chatgpt:0.2.22@sha256:ff771a1006f52c407f586bb8b4a07adbc8d36f093ebfe9754ac7d48c1839e04a
+    # Built and published by wizard-app-store images/wizard-chatgpt (chatgpt-connection#22).
+    image: ghcr.io/humanitylabs-org/wizard-chatgpt:0.2.26@sha256:09c7c04ecdb040d175648ef1c45c5f1f2370ea7b63913093834d4de6b4c0c72f
+    depends_on:
+      wizard-chatgpt-data-init:
+        condition: service_completed_successfully
     user: "1000:1000"
     read_only: true
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
     pids_limit: 64
-    mem_limit: 128m
-    memswap_limit: 128m
+    # The private gateway admits one image upload at a time: up to 16 x 25 MiB plus base64/JSON copies (as 0.3.0).
+    mem_limit: 4g
+    memswap_limit: 4g
     cpus: 0.5
     environment:
       WIZARD_CHATGPT_PORT: "8800"
@@ -273,9 +288,17 @@ services:
       WIZARD_CHATGPT_HERMES_URL: ${WIZARD_CHATGPT_HERMES_URL:-http://hermes-agent:9119}
       WIZARD_CHATGPT_HERMES_USER: ${HERMES_DASHBOARD_BASIC_AUTH_USERNAME:-hermes}
       WIZARD_CHATGPT_HERMES_PASSWORD: ${HERMES_DASHBOARD_BASIC_AUTH_PASSWORD:-}
+      # A box that ran ChatGPT 0.3.0: its app-held sign-in stays in this folder, renewed only by this app, and serves
+      # the box-only gateway (/v1/*) Hermes reaches through HERMES_CODEX_BASE_URL. Empty on every other box.
+      APP_DATA_DIR: /data
+      # The gateway address Connect / Test on the chatgpt-login/ page registers with the agent (as 0.3.0).
+      WIZARD_CHATGPT_AGENT_URL: ${WIZARD_CHATGPT_AGENT_URL:-http://wizard-chatgpt:8801/v1}
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
     x-runtipi:
       # Joins the Runtipi main network so it can reach the Hermes Agent app by name.
       add_to_main_network: true
+
 x-runtipi:
   schema_version: 2
   overrides: []

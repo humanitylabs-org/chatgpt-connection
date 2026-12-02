@@ -5,7 +5,7 @@ name: ChatGPT
 type: external
 category: system
 tags: [security]
-version: 0.2.21
+version: 0.2.22
 summary: Connect one or more ChatGPT subscriptions; your agent uses them, and you see how much each has left.
 icon: icon.png
 license: MIT
@@ -35,3 +35,5 @@ health: /health
 Connect your ChatGPT Plus or Pro subscriptions on the ChatGPT page, and your agent uses them. Each sign-in is the agent's own ChatGPT device-code login (`hermes auth add openai-codex`, run by the agent's dashboard), so the agent keeps and renews the tokens and this app never sees them. ChatGPT asks you once to turn on **Settings → Security → Device code sign-in for Codex**; the page says so before it shows the code.
 
 This is a Wizard AI connection app (`wizard.ai-connection/2`): `GET /api/connection` reports the overall status, plan and usage plus one row per subscription, `GET /api/accounts` lists them, and the MCP tool `connection_status` gives agents the same answer. When the app can't reach the agent it says so (with the agent address) instead of showing an empty list. Engine source: `humanitylabs-org/wizard-app-store` `images/wizard-chatgpt`; the page is the same one the Claude app uses.
+
+A Wizard that ran ChatGPT 0.3.0 keeps that version's app-held sign-in: it stays in this app's data folder (`/data`, renewed only by this app), shows as the first row on the page, signs in and out on its own page (`chatgpt-login/`), and serves the box-only model gateway (`/v1/models`, `/v1/responses`, compaction, quota, image generation and edits) that Hermes reaches through `HERMES_CODEX_BASE_URL` with its local bearer. On every other Wizard nothing of it runs.
