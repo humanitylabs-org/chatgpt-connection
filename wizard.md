@@ -5,7 +5,7 @@ name: ChatGPT
 type: external
 category: system
 tags: [security]
-version: 0.2.24
+version: 0.2.25
 summary: Connect one or more ChatGPT subscriptions; your agent uses them, and you see how much each has left.
 icon: icon.png
 license: MIT
