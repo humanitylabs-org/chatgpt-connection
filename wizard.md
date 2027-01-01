@@ -5,7 +5,7 @@ name: ChatGPT
 type: external
 category: system
 tags: [security]
-version: 0.2.28
+version: 0.2.29
 summary: Connect one or more ChatGPT subscriptions; your agent uses them, and you see how much each has left.
 icon: icon.png
 license: MIT
@@ -28,6 +28,9 @@ provides:
 uses:
 - hermes-agent
 health: /health
+switches:
+  contract: wizard.app-switches/1
+  path: /api/switches
 ---
 
 # ChatGPT
