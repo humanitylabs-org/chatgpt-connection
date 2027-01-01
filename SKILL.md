@@ -24,9 +24,8 @@ The ChatGPT app is where the owner connects his ChatGPT subscriptions (Plus or P
 ## When status is `error`
 
 - `error.code` `unreachable`, `not_configured` or `login_rejected`: the app can't reach or log in to the agent's
-  dashboard (for example after the server's private address changed). Alongside your own Hermes: run
-  `wam alongside`, then any `wam app update ...` it prints (re-points the app at this agent and restarts it);
-  otherwise `wam app update wizard-chatgpt`. Then check again. The page shows the same reason with a Retry button.
+  dashboard (for example after the server's private address changed). `wam app update wizard-chatgpt` on the box points the
+  app at the box's own agent and restarts it. Then check again. The page shows the same reason with a Retry button.
 - `limit`: that subscription hit its limit; the owner can add another one with **Add account**.
 
 ## Limits
