@@ -13,7 +13,7 @@ services:
     mem_limit: 128m
     environment:
       WIZARD_APP: wizard-chatgpt
-      APP_VERSION: 0.2.29
+      APP_VERSION: 0.2.30
       FRONT_PORT: "8801"
       UPSTREAM_HOST: wizard-chatgpt-engine
       UPSTREAM_PORT: "8800"
@@ -262,8 +262,8 @@ services:
     volumes:
       - ${APP_DATA_DIR}/data:/data
   wizard-chatgpt-engine:
-    # Built and published by wizard-app-store images/wizard-chatgpt from wizard-app-store #117.
-    image: ghcr.io/humanitylabs-org/wizard-chatgpt:0.2.33@sha256:43696e1e73c3beb427ceaec1eb0260eaebc5937fea43bddbf7d8603a0cc8707c
+    # Built and published by wizard-app-store images/wizard-chatgpt from wizard-app-store #121.
+    image: ghcr.io/humanitylabs-org/wizard-chatgpt:0.2.34@sha256:8ae36f4a1d6c05dbc472ff7658c5b5a96ce9c4c3516104253aea6d8e66cac4af
     depends_on:
       wizard-chatgpt-data-init:
         condition: service_completed_successfully
